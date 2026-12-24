@@ -13,3 +13,6 @@ wheels/
 
 db.sqlite3
 
+# Local environment variables
+.env
+

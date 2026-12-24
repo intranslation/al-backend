@@ -15,6 +15,7 @@ API for **agenda-feita**: service bookings between customers and shopkeepers.
 
 ## Commands
 - Install dependencies: `uv sync`
+- Configure the environment: copy `.env.example` to `.env` and set `SECRET_KEY`
 - Development server: `uv run python manage.py runserver`
 - Create migrations: `uv run python manage.py makemigrations`
 - Apply migrations: `uv run python manage.py migrate`
@@ -44,6 +45,5 @@ Fix the code instead of silencing errors. Ask before loosening any rule in `pypr
 - Don't commit `db.sqlite3`, `.env` or credentials.
 
 ## Open items
-- Initial migrations not generated yet. The old `db.sqlite3` was created with the default `User` and needs to be recreated.
 - Define the DRF configuration (`REST_FRAMEWORK`): authentication, permissions and pagination.
 - Redesign the booking models. The open questions are in `docs/harness.md`.

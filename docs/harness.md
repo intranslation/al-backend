@@ -25,8 +25,8 @@ The guide and the practices come last because they should describe code that exi
 - [X] Install `uv` and create `.venv` with `uv sync`
 - [X] Remove `db.sqlite3` from git, keeping the local file
 - [X] Add `db.sqlite3` and `.env` to `.gitignore`
-- [ ] Move `SECRET_KEY` to an environment variable and generate a new one (the current one is in the git history)
-- [ ] Create `.env.example`
+- [X] Move `SECRET_KEY` to an environment variable and generate a new one (the old one is in the git history)
+- [X] Create `.env.example`
 - [X] Settle the open decisions about the models
 - [X] Generate the initial migrations and recreate the local database
 

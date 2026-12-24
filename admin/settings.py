@@ -10,17 +10,31 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+# Load local variables from .env. Variables already set in the environment win.
+_env_file = BASE_DIR / ".env"
+if _env_file.is_file():
+    for _line in _env_file.read_text(encoding="utf-8-sig").splitlines():
+        _name, _separator, _value = _line.partition("=")
+        if _separator and not _name.lstrip().startswith("#"):
+            os.environ.setdefault(_name.strip(), _value.strip())
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-)ireh8f%bmgs91)@a)q073tvchhhp4yd8orjvzh98@=b@@o0#+"
+SECRET_KEY = os.environ.get("SECRET_KEY", "")
+if not SECRET_KEY:
+    raise ImproperlyConfigured("SECRET_KEY is not set. Copy .env.example to .env and fill it in.")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True

@@ -7,33 +7,27 @@ class Usuario(AbstractUser):
 
 
 class Cliente(models.Model):
-    usuario = models.OneToOneField(
-        Usuario, on_delete=models.CASCADE, related_name="cliente"
-    )
+    usuario = models.OneToOneField(Usuario, on_delete=models.CASCADE, related_name="cliente")
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.usuario)
 
 
 class Lojista(models.Model):
-    usuario = models.OneToOneField(
-        Usuario, on_delete=models.CASCADE, related_name="lojista"
-    )
+    usuario = models.OneToOneField(Usuario, on_delete=models.CASCADE, related_name="lojista")
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.usuario)
 
 
 class Calendario(models.Model):
-    lojista = models.ForeignKey(
-        Lojista, on_delete=models.CASCADE, related_name="calendarios"
-    )
+    lojista = models.ForeignKey(Lojista, on_delete=models.CASCADE, related_name="calendarios")
     from_date = models.DateField()
     to_date = models.DateField()
     # Lista de datas especiais (ex.: feriados, folgas), em formato ISO "YYYY-MM-DD".
     especial_dates = models.JSONField(default=list, blank=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.lojista}: {self.from_date} → {self.to_date}"
 
 
@@ -41,13 +35,11 @@ class Agendamento(models.Model):
     calendario = models.ForeignKey(
         Calendario, on_delete=models.CASCADE, related_name="agendamentos"
     )
-    agendado_por = models.ForeignKey(
-        Usuario, on_delete=models.CASCADE, related_name="agendamentos"
-    )
+    agendado_por = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name="agendamentos")
     data = models.DateTimeField()
     esta_confirmado = models.BooleanField(default=False)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.data:%d/%m/%Y %H:%M} — {self.agendado_por}"
 
 
@@ -59,16 +51,12 @@ class Pagamento(models.Model):
         CARTAO_DEBITO = "cartao_debito", "Cartão de débito"
 
     data = models.DateTimeField()
-    pago_por = models.ForeignKey(
-        Cliente, on_delete=models.PROTECT, related_name="pagamentos"
-    )
+    pago_por = models.ForeignKey(Cliente, on_delete=models.PROTECT, related_name="pagamentos")
     pago_a = models.ForeignKey(
         Lojista, on_delete=models.PROTECT, related_name="pagamentos_recebidos"
     )
     valor = models.DecimalField(max_digits=10, decimal_places=2)
-    forma_pagamento = models.CharField(
-        max_length=20, choices=FormaPagamento.choices
-    )
+    forma_pagamento = models.CharField(max_length=20, choices=FormaPagamento.choices)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.valor} ({self.get_forma_pagamento_display()})"

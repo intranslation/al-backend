@@ -1,4 +1,6 @@
 # Python-generated files
+.mypy_cache
+.ruff_cache
 __pycache__/
 *.py[oc]
 build/
@@ -8,3 +10,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+db.sqlite3
+

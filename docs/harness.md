@@ -1,99 +1,103 @@
-# Plano do harness
+# Harness plan
 
-Harness é o conjunto de guias, checagens e limites que permite a agentes (e pessoas) trabalhar neste projeto com segurança.
+The harness is the set of guides, checks and limits that lets agents (and people) work on this project safely.
 
-**Princípio:** o guia diz o que fazer; as checagens mostram quando algo está errado. Sempre que possível, uma regra deve virar checagem automática.
+**Principle:** the guide says what to do; the checks show when something is wrong. Whenever possible, turn a rule into an automatic check.
 
-**Status:** rascunho. Nada abaixo foi implementado ainda.
+**Status:** in progress. The checklists below track what is done.
 
-## Ordem de execução
+## Order of work
 
-| Fase | Seção | Pronto quando |
+| Phase | Section | Done when |
 |---|---|---|
-| 0 | Base funcionando | `uv sync`, `check` e `migrate` rodam em um clone limpo |
-| 1 | Qualidade de código | Ruff e mypy passam sem erros |
-| 2 | Testes | A primeira regra de domínio tem teste passando |
-| 3 | Checagem única | Um comando roda tudo, localmente e no CI |
-| 4 | Limites de segurança | Ações críticas estão bloqueadas ou pedem confirmação |
-| 5 | Guia do projeto | `AGENTS.md` descreve comandos e estrutura que já existem |
-| 6 | Práticas de código | Há um endpoint real para usar como exemplo |
+| 0 | Working baseline | `uv sync`, `check` and `migrate` run on a clean clone |
+| 1 | Code quality | Ruff and mypy pass with no errors |
+| 2 | Tests | The first domain rule has a passing test |
+| 3 | Single check command | One command runs everything, locally and in CI |
+| 4 | Safety limits | Critical actions are blocked or need confirmation |
+| 5 | Project guide | `AGENTS.md` describes commands and structure that already exist |
+| 6 | Code practices | There is a real endpoint to use as an example |
 
-O guia e as práticas ficam por último porque devem descrever código que existe, não suposições.
+The guide and the practices come last because they should describe code that exists, not guesses.
 
-## Fase 0: Base funcionando
+## Phase 0: Working baseline
 
-- [X] Instalar `uv` e criar o `.venv` com `uv sync`
-- [X] Remover `db.sqlite3` do git, mantendo o arquivo local
-- [X] Adicionar `db.sqlite3` e `.env` ao `.gitignore`
-- [ ] Mover `SECRET_KEY` para variável de ambiente e gerar uma nova (a atual está no histórico do git)
-- [ ] Criar `.env.example`
-- [X] Resolver as decisões em aberto sobre as models
-- [X] Gerar as migrations iniciais e recriar o banco local
+- [X] Install `uv` and create `.venv` with `uv sync`
+- [X] Remove `db.sqlite3` from git, keeping the local file
+- [X] Add `db.sqlite3` and `.env` to `.gitignore`
+- [ ] Move `SECRET_KEY` to an environment variable and generate a new one (the current one is in the git history)
+- [ ] Create `.env.example`
+- [X] Settle the open decisions about the models
+- [X] Generate the initial migrations and recreate the local database
 
-## Fase 1: Qualidade de código
+## Phase 1: Code quality
 
-- [ ] Ruff para lint e formatação
-- [ ] mypy com `django-stubs` e `djangorestframework-stubs`
-- [ ] Confirmar que os stubs são compatíveis com a versão do Django em uso
-- [ ] Configuração centralizada no `pyproject.toml`
+- [X] Ruff for linting and formatting
+- [X] mypy with `django-stubs` and `djangorestframework-stubs`
+- [X] Confirm that the stubs support the Django version in use
+- [X] Keep all configuration in `pyproject.toml`
 
-## Fase 2: Testes
+See [Code quality checks](quality.md) for how to use them.
 
-- [ ] pytest com `pytest-django`
-- [ ] Factories para as models principais
-- [ ] Primeira regra: não permitir dois agendamentos no mesmo horário do mesmo calendário
-- [ ] Permissões: um lojista não acessa a agenda de outro
+## Phase 2: Tests
 
-## Fase 3: Checagem única
+- [ ] pytest with `pytest-django`
+- [ ] Factories for the main models
+- [ ] First rule: no two bookings at the same time in the same calendar
+- [ ] Permissions: a shopkeeper can't access another shopkeeper's bookings
 
-Um só comando, usado por agentes, pessoas e CI:
+## Phase 3: Single check command
 
-1. Lint e formatação
-2. Tipos
+One command, used by agents, people and CI:
+
+1. Lint and formatting
+2. Types
 3. `manage.py check`
-4. Migrations faltando (`makemigrations --check --dry-run`)
-5. Testes
+4. Missing migrations (`makemigrations --check --dry-run`)
+5. Tests
 
-- [ ] Criar o comando
-- [ ] Rodar no GitHub Actions em cada pull request
-- [ ] Hook do Claude Code para formatar os arquivos editados
+- [ ] Create the command
+- [ ] Run it in GitHub Actions on every pull request
+- [ ] Claude Code hook that formats edited files
 
-## Fase 4: Limites de segurança
+## Phase 4: Safety limits
 
-Um agente não deve, sem autorização:
+Without approval, an agent must not:
 
-- commitar segredos, `.env` ou bancos de dados
-- apagar ou recriar o banco
-- editar migrations já aplicadas
-- fazer push direto na `main`
-- adicionar dependências
+- commit secrets, `.env` or databases
+- delete or recreate the database
+- edit migrations that have already been applied
+- push directly to `main`
+- add dependencies
 
-- [ ] Configurar permissões em `.claude/settings.json`
-- [ ] Proteger a `main` no GitHub
+- [ ] Configure permissions in `.claude/settings.json`
+- [ ] Protect `main` on GitHub
 
-## Fase 5: Guia do projeto
+## Phase 5: Project guide
 
-- [ ] Atualizar o `AGENTS.md` com arquitetura e comandos finais
-- [ ] Definir "pronto": a checagem única passa e o comportamento novo tem teste
-- [ ] Listar o que exige confirmação antes de fazer
-- [ ] Garantir que o Claude Code e outros agentes leiam o mesmo guia
+- [ ] Update `AGENTS.md` with the architecture and final commands
+- [ ] Define "done": the single check command passes and new behavior has a test
+- [ ] List what needs confirmation first
+- [ ] Make sure Claude Code and other agents read the same guide
 
-## Fase 6: Práticas de código
+## Phase 6: Code practices
 
-- [ ] Construir um endpoint completo de `Agendamento` como referência
-- [ ] Definir onde fica cada coisa: validação, regras de negócio, consultas e permissões
-- [ ] Regra de reutilização: procurar código existente antes de criar algo novo
+- [ ] Build one complete booking endpoint as the reference
+- [ ] Define where things live: validation, business rules, queries and permissions
+- [ ] Reuse rule: look for existing code before creating something new
 
-## Decisões em aberto
+## Open decisions
 
-- [ ] Ambiente de desenvolvimento: Windows ou WSL?
-- [ ] `from_date`/`to_date`: só datas ou também horários?
-- [ ] `especial_dates`: continua como JSON ou vira tabela?
-- [ ] Quais são as opções de `forma_pagamento`?
-- [ ] Como é definida a duração de um agendamento? Isso muda a regra de conflito de horário.
-- [ ] Autenticação, permissões padrão e paginação do DRF
-- [ ] Fuso horário e idioma: hoje `UTC` e `en-us`
+The booking models were removed for now. The model questions below apply to their redesign.
 
-## Fora do escopo por enquanto
+- [ ] Development environment: Windows or WSL?
+- [ ] Calendar start and end: dates only, or times too?
+- [ ] Special dates (holidays, days off): JSON or a table?
+- [ ] What are the payment method options?
+- [ ] How is the length of a booking defined? This changes the time conflict rule.
+- [ ] DRF authentication, default permissions and pagination
+- [ ] Time zone and language: currently `UTC` and `en-us`
 
-Subagentes próprios, skills e guias por pasta. Só adicionar quando um agente repetir o mesmo erro.
+## Out of scope for now
+
+Custom subagents, skills and per-folder guides. Add them only when an agent repeats the same mistake.

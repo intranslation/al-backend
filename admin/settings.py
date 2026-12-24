@@ -42,7 +42,7 @@ INSTALLED_APPS = [
     "drf_yasg",
 ]
 
-AUTH_USER_MODEL = "caminhu.Usuario"
+AUTH_USER_MODEL = "caminhu.User"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

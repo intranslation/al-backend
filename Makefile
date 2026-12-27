@@ -1,12 +1,14 @@
-.PHONY: typecheck lint lint-check format test
+.PHONY: check typecheck lint lint-check format test
 
+check:
+	uv run python scripts/check.py
 typecheck:
- uv run mypy .
+	uv run mypy .
 lint:
- uv run ruff check . --fix
+	uv run ruff check . --fix
 lint-check:
- uv run ruff check .
+	uv run ruff check .
 format:
- uv run ruff format .
+	uv run ruff format .
 test:
- uv run pytest
+	uv run pytest

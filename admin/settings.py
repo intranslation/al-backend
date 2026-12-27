@@ -19,7 +19,6 @@ from django.core.exceptions import ImproperlyConfigured
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Load local variables from .env. Variables already set in the environment win.
 _env_file = BASE_DIR / ".env"
 if _env_file.is_file():
     for _line in _env_file.read_text(encoding="utf-8-sig").splitlines():

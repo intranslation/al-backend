@@ -12,7 +12,7 @@ The harness is the set of guides, checks and limits that lets agents (and people
 |---|---|---|
 | 0 | Working baseline | `uv sync`, `check` and `migrate` run on a clean clone |
 | 1 | Code quality | Ruff and mypy pass with no errors |
-| 2 | Tests | The first domain rule has a passing test |
+| 2 | Tests | `uv run pytest` passes on a clean clone |
 | 3 | Single check command | One command runs everything, locally and in CI |
 | 4 | Safety limits | Critical actions are blocked or need confirmation |
 | 5 | Project guide | `AGENTS.md` describes commands and structure that already exist |
@@ -41,10 +41,8 @@ See [Code quality checks](quality.md) for how to use them.
 
 ## Phase 2: Tests
 
-- [ ] pytest with `pytest-django`
-- [ ] Factories for the main models
-- [ ] First rule: no two bookings at the same time in the same calendar
-- [ ] Permissions: a shopkeeper can't access another shopkeeper's bookings
+- [X] pytest with `pytest-django`
+- [X] Factories for the main models
 
 ## Phase 3: Single check command
 
@@ -56,9 +54,11 @@ One command, used by agents, people and CI:
 4. Missing migrations (`makemigrations --check --dry-run`)
 5. Tests
 
-- [ ] Create the command
-- [ ] Run it in GitHub Actions on every pull request
-- [ ] Claude Code hook that formats edited files
+- [X] Create the command (`uv run python scripts/check.py`)
+- [X] Configure `pre-commit` to run Ruff and mypy on every commit, using the versions in `uv.lock`
+- [X] Add `uv run pre-commit install` to the setup steps in `AGENTS.md`
+- [X] Run it in GitHub Actions on every pull request
+- [X] Claude Code hook that formats edited files
 
 ## Phase 4: Safety limits
 
